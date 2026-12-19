@@ -1,0 +1,210 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Practical 8 - Responsive Card Layout</title>
+    <style>
+        :root {
+            --bg: #f1f5f9;
+            --surface: #ffffff;
+            --ink: #0f172a;
+            --muted: #475569;
+            --accent: #1e3a8a;
+            --accent-hover: #1d4ed8;
+            --border: #e2e8f0;
+            --radius: 12px;
+        }
+
+        * {
+            box-sizing: border-box;
+        }
+
+        body {
+            margin: 0;
+            padding: 36px 20px;
+            font-family: Arial, sans-serif;
+            background-color: var(--bg);
+            color: var(--ink);
+            line-height: 1.55;
+        }
+
+        .page {
+            max-width: 1120px;
+            margin: 0 auto;
+        }
+
+        .page-header {
+            margin-bottom: 24px;
+        }
+
+        .page-header h1 {
+            margin: 0 0 6px;
+            font-size: 1.65rem;
+            color: var(--accent);
+        }
+
+        .page-header p {
+            margin: 0;
+            color: var(--muted);
+            font-size: 0.95rem;
+        }
+
+        .card-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+            gap: 20px;
+        }
+
+        .card {
+            background-color: var(--surface);
+            border: 1px solid var(--border);
+            border-radius: var(--radius);
+            padding: 20px;
+            display: flex;
+            flex-direction: column;
+            box-shadow: 0 4px 14px rgba(15, 23, 42, 0.06);
+            transition: transform 0.2s ease, box-shadow 0.2s ease;
+        }
+
+        .card:hover {
+            transform: translateY(-4px);
+            box-shadow: 0 12px 24px rgba(15, 23, 42, 0.12);
+        }
+
+        .card-top {
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 10px;
+            margin-bottom: 12px;
+        }
+
+        .badge {
+            display: inline-block;
+            padding: 4px 10px;
+            border-radius: 999px;
+            font-size: 0.78rem;
+            font-weight: 700;
+            background-color: #dbeafe;
+            color: var(--accent);
+        }
+
+        .meta {
+            font-size: 0.82rem;
+            color: var(--muted);
+        }
+
+        .card h2 {
+            margin: 0 0 8px;
+            font-size: 1.15rem;
+        }
+
+        .card p {
+            margin: 0 0 18px;
+            color: var(--muted);
+            font-size: 0.93rem;
+        }
+
+        .card-footer {
+            margin-top: auto;
+            padding-top: 14px;
+            border-top: 1px solid var(--border);
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            gap: 12px;
+        }
+
+        .card-link {
+            display: inline-block;
+            padding: 8px 14px;
+            border-radius: 7px;
+            background-color: var(--accent);
+            color: #ffffff;
+            text-decoration: none;
+            font-size: 0.88rem;
+            font-weight: 600;
+        }
+
+        .card-link:hover {
+            background-color: var(--accent-hover);
+        }
+
+        @media (max-width: 540px) {
+            body {
+                padding: 22px 14px;
+            }
+
+            .card-grid {
+                grid-template-columns: 1fr;
+                gap: 14px;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <main class="page">
+        <header class="page-header">
+            <h1>Responsive Card Layout</h1>
+            <p>Web Design &amp; Development - 1 (28544) &mdash; CSS Grid + Flexbox Card Components</p>
+        </header>
+
+        <section class="card-grid" aria-label="Course Modules">
+            <article class="card">
+                <div class="card-top">
+                    <span class="badge">HTML5</span>
+                    <span class="meta">Lab 01</span>
+                </div>
+                <h2>Semantic Document Structure</h2>
+                <p>Organizes headings, paragraphs, lists, and landmarks for clear hierarchy and accessibility.</p>
+                <footer class="card-footer">
+                    <span class="meta">Beginner</span>
+                    <a href="practical1.html" class="card-link">Open Lab</a>
+                </footer>
+            </article>
+
+            <article class="card">
+                <div class="card-top">
+                    <span class="badge">CSS Grid</span>
+                    <span class="meta">Lab 02</span>
+                </div>
+                <h2>Data Tables &amp; Striping</h2>
+                <p>Formats tabular records with collapsed borders, alternating row shading, and hover cues.</p>
+                <footer class="card-footer">
+                    <span class="meta">Beginner</span>
+                    <a href="practical2.html" class="card-link">Open Lab</a>
+                </footer>
+            </article>
+
+            <article class="card">
+                <div class="card-top">
+                    <span class="badge">Forms</span>
+                    <span class="meta">Lab 03–04</span>
+                </div>
+                <h2>Registration &amp; Auth UI</h2>
+                <p>Builds grouped inputs, validation attributes, and centered sign-in cards with focus rings.</p>
+                <footer class="card-footer">
+                    <span class="meta">Intermediate</span>
+                    <a href="practical3.html" class="card-link">Open Lab</a>
+                </footer>
+            </article>
+
+            <article class="card">
+                <div class="card-top">
+                    <span class="badge">Layout</span>
+                    <span class="meta">Lab 05–07</span>
+                </div>
+                <h2>Navigation &amp; Hybrid Grids</h2>
+                <p>Combines Flexbox headers, responsive galleries, and multi-track desktop-to-mobile shells.</p>
+                <footer class="card-footer">
+                    <span class="meta">Intermediate</span>
+                    <a href="practical7.html" class="card-link">Open Lab</a>
+                </footer>
+            </article>
+        </section>
+    </main>
+
+</body>
+</html>
